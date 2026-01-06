@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8
+    env_file: ../env/dev.env
+    environment:
+      MYSQL_DATABASE: devopsdb
+    ports:
+      - "3306:3306"
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file: ../env/dev.env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql

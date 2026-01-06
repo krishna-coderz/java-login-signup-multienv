@@ -1,0 +1,1 @@
+pipeline{agent any;stages{stage('Deploy QA'){steps{sh 'docker-compose -f docker/docker-compose.yml --env-file env/qa.env up -d --build'}}}}

@@ -1,0 +1,1 @@
+<h2>Welcome ${sessionScope.user}</h2>

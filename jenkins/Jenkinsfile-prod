@@ -1,0 +1,1 @@
+pipeline{agent any;stages{stage('Deploy PROD'){steps{input 'Approve Prod?';sh 'docker-compose -f docker/docker-compose.yml --env-file env/prod.env up -d --build'}}}}
